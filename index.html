@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lean Beauty Tips & Care</title>
+
+<style>
+
+/* GENERAL DESIGN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8fb;
+    color: #49333d;
+}
+
+:root {
+    --pink: #d85f91;
+    --light-pink: #fce4ed;
+    --dark-pink: #b83f73;
+    --white: #ffffff;
+}
+
+/* HEADER */
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px #ead1dc;
+}
+
+.logo {
+    color: var(--pink);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #49333d;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--pink);
+}
+
+.menu {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HOME */
+.hero {
+    min-height: 520px;
+    padding: 60px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: var(--light-pink);
+}
+
+.hero-content {
+    max-width: 520px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: var(--dark-pink);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 45%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.button:hover {
+    background: var(--dark-pink);
+}
+
+/* SECTIONS */
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 32px;
+    color: var(--dark-pink);
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: #806873;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+.about {
+    text-align: center;
+    background: white;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+/* CARDS */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #ebd5df;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    color: var(--dark-pink);
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* TIPS */
+.tips {
+    background: #fff0f5;
+}
+
+.tip-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px #efdce4;
+}
+
+.tip-box h3 {
+    color: var(--pink);
+    margin-bottom: 10px;
+}
+
+/* PRODUCTS */
+.product-label {
+    color: var(--pink);
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* CONTACT */
+.contact {
+    background: var(--light-pink);
+    text-align: center;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e8b6ca;
+    border-radius: 10px;
+    outline: none;
+    font-family: Arial;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+    border-color: var(--pink);
+}
+
+/* FOOTER */
+footer {
+    background: #b83f73;
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+    line-height: 2;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 800px) {
+
+    header {
+        padding: 17px 5%;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 20px;
+        gap: 18px;
+        box-shadow: 0 4px 10px #ead1dc;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero img {
+        width: 100%;
+        height: 280px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+
+    <div class="logo">Lean Beauty Tips & Care</div>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <nav id="navbar">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skincare" onclick="closeMenu()">Skincare</a>
+        <a href="#makeup" onclick="closeMenu()">Makeup</a>
+        <a href="#hair" onclick="closeMenu()">Hair Care</a>
+        <a href="#products" onclick="closeMenu()">Products</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Discover Your Natural Beauty!</h1>
+
+        <p>
+            Welcome to Lean Beauty Tips & Care!
+            Your guide to healthy skin, beautiful hair,
+            and simple makeup routines.
+            Learn how to take care of yourself
+            and feel confident every day.
+        </p>
+
+        <a href="#skincare" class="button">
+            Explore Now
+        </a>
+
+    </div>
+
+    <img
+    src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=900"
+    alt="Beauty skincare products">
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <h2 class="section-title">About Us</h2>
+
+    <p>
+       Lean Beauty Tips & Care is a website created to help
+        people learn about skincare, makeup, hair care,
+        and beauty products. Our goal is to share useful
+        information and simple tips that everyone can
+        follow. We believe that beauty starts with
+        taking care of yourself.
+    </p>
+
+</section>
+
+<!-- SKINCARE SECTION -->
+<section id="skincare">
+
+    <h2 class="section-title">Skincare Tips</h2>
+
+    <p class="section-description">
+        Take care of your skin with these simple daily routines.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?w=700"
+            alt="Facial cleanser">
+
+            <div class="card-content">
+                <h3>Clean Your Face</h3>
+
+                <p>
+                    Wash your face with a gentle cleanser
+                    to remove dirt and excess oil.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+            alt="Moisturizer">
+
+            <div class="card-content">
+                <h3>Use Moisturizer</h3>
+
+                <p>
+                    Apply moisturizer to help keep your
+                    skin soft and hydrated.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=700"
+            alt="Skincare products">
+
+            <div class="card-content">
+                <h3>Apply Sunscreen</h3>
+
+                <p>
+                    Protect your skin from harmful
+                    sun exposure by using sunscreen.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MAKEUP SECTION -->
+<section class="tips" id="makeup">
+
+    <h2 class="section-title">Makeup Tutorials</h2>
+
+    <p class="section-description">
+        Learn simple makeup styles for every occasion.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=700"
+            alt="Makeup products">
+
+            <div class="card-content">
+                <h3>Natural Makeup</h3>
+
+                <p>
+                    Create a fresh and natural look
+                    using simple makeup products.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=700"
+            alt="Makeup tutorial">
+
+            <div class="card-content">
+                <h3>Eye Makeup</h3>
+
+                <p>
+                    Learn simple eyeshadow and
+                    eyeliner techniques.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=700"
+            alt="Lipstick">
+
+            <div class="card-content">
+                <h3>Lip Makeup</h3>
+
+                <p>
+                    Discover different lipstick colors
+                    and simple lip care tips.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HAIR CARE SECTION -->
+<section id="hair">
+
+    <h2 class="section-title">Hair Care Tips</h2>
+
+    <p class="section-description">
+        Keep your hair healthy, shiny, and beautiful.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=700"
+            alt="Hair care">
+
+            <div class="card-content">
+                <h3>Wash Your Hair</h3>
+
+                <p>
+                    Use shampoo suitable for your
+                    hair type and needs.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700"
+            alt="Hair treatment">
+
+            <div class="card-content">
+                <h3>Use Conditioner</h3>
+
+                <p>
+                    Conditioner helps make your
+                    hair softer and easier to manage.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=700"
+            alt="Beautiful hair">
+
+            <div class="card-content">
+                <h3>Protect Your Hair</h3>
+
+                <p>
+                    Avoid excessive heat styling
+                    to help prevent hair damage.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXTRA BEAUTY TIPS -->
+<section class="tips">
+
+    <h2 class="section-title">Daily Beauty Tips</h2>
+
+    <p class="section-description">
+        Simple habits for a healthy and beautiful lifestyle.
+    </p>
+
+    <div class="tip-box">
+        <h3>01. Drink Enough Water</h3>
+        <p>Drink water regularly to stay hydrated.</p>
+    </div>
+
+    <div class="tip-box">
+        <h3>02. Get Enough Sleep</h3>
+        <p>Rest properly to help your body recover.</p>
+    </div>
+
+    <div class="tip-box">
+        <h3>03. Eat Healthy Food</h3>
+        <p>Eat fruits and vegetables as part of a balanced diet.</p>
+    </div>
+
+    <div class="tip-box">
+        <h3>04. Maintain Personal Hygiene</h3>
+        <p>Keep your body clean and follow good hygiene habits.</p>
+    </div>
+
+</section>
+
+<!-- BEAUTY PRODUCTS -->
+<section id="products">
+
+    <h2 class="section-title">Beauty Products</h2>
+
+    <p class="section-description">
+        Explore different beauty and skincare essentials.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=700"
+            alt="Facial cleanser">
+
+            <div class="card-content">
+                <h3>Facial Cleanser</h3>
+
+                <p>
+                    A product used to clean the face
+                    and remove dirt.
+                </p>
+
+                <div class="product-label">
+                    Skincare Essential
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700"
+            alt="Moisturizer">
+
+            <div class="card-content">
+                <h3>Moisturizer</h3>
+
+                <p>
+                    Helps keep the skin soft
+                    and hydrated.
+                </p>
+
+                <div class="product-label">
+                    Skincare Essential
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700"
+            alt="Makeup kit">
+
+            <div class="card-content">
+                <h3>Makeup Kit</h3>
+
+                <p>
+                    A collection of makeup products
+                    for different looks.
+                </p>
+
+                <div class="product-label">
+                    Makeup Essential
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <p class="section-description">
+        Have questions or suggestions?
+        Send us a message!
+    </p>
+
+    <form onsubmit="sendMessage(event)">
+
+        <input
+        type="text"
+        id="name"
+        placeholder="Enter your name"
+        required>
+
+        <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required>
+
+        <textarea
+        id="message"
+        rows="5"
+        placeholder="Write your message here..."
+        required></textarea>
+
+        <button type="submit" class="button">
+            Send Message
+        </button>
+
+    </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h3>Lean Beauty Tips & Care</h3>
+
+    <p>Discover Your Natural Beauty!</p>
+
+    <p>
+        © 2026 Lean Beauty Tips & Care.
+        All Rights Reserved.
+    </p>
+
+    <p>
+        Made with love 💗
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+// MOBILE NAVIGATION
+function toggleMenu() {
+
+    document.getElementById("navbar")
+    .classList.toggle("active");
+
+}
+
+function closeMenu() {
+
+    document.getElementById("navbar")
+    .classList.remove("active");
+
+}
+
+// CONTACT FORM
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    alert(
+        "Thank you, " + name +
+        "! Your message has been received."
+    );
+
+    event.target.reset();
+
+}
+
+</script>
+
+</body>
+</html>
